@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lagoon 42 · Мармарис · Сентябрь 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --lagoon-blue: #0a4d68;
+      --lagoon-teal: #088395;
+      --lagoon-light: #05bfdb;
+      --lagoon-sand: #f5f0e8;
+      --lagoon-gold: #c9a227;
+      --text: #1a2332;
+      --text-muted: #5a6578;
+      --bg: #fafbfc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 4px 24px rgba(10, 77, 104, 0.08);
+      --radius: 16px;
+    }
+    [data-theme="dark"] {
+      --text: #e8edf4;
+      --text-muted: #94a3b8;
+      --bg: #0f1419;
+      --card: #1a2332;
+      --border: #2d3a4f;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+    a { color: var(--lagoon-teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.3s;
+    }
+    [data-theme="dark"] .nav { background: rgba(15,20,25,0.92); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--lagoon-blue); }
+    [data-theme="dark"] .nav-logo { color: var(--lagoon-light); }
+    .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--lagoon-teal); text-decoration: none; }
+    .theme-btn {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.4rem 0.8rem; cursor: pointer;
+      font-size: 0.85rem; color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(10,77,104,0.85), rgba(8,131,149,0.75)),
+        url('https://images.unsplash.com/photo-1567894340315-735d7c91db09?w=1920&q=80') center/cover;
+      color: white; padding: 6rem 2rem 4rem;
+    }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 1rem; }
+    .hero .subtitle { font-size: 1.25rem; opacity: 0.9; margin-bottom: 2rem; }
+    .hero-badges { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 999px;
+      padding: 0.5rem 1.25rem; font-size: 0.9rem;
+    }
+    .scroll-hint { margin-top: 3rem; opacity: 0.7; font-size: 0.85rem; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+    /* Sections */
+    section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+    section.full-bleed { max-width: none; padding-left: 0; padding-right: 0; }
+    .section-title { font-size: 2.25rem; margin-bottom: 0.5rem; color: var(--lagoon-blue); }
+    [data-theme="dark"] .section-title { color: var(--lagoon-light); }
+    .section-desc { color: var(--text-muted); margin-bottom: 2.5rem; max-width: 700px; }
+
+    /* Cards */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(var(--lagoon-teal), var(--lagoon-light));
+    }
+    .timeline-item { position: relative; margin-bottom: 2rem; padding-left: 1.5rem; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -1.65rem; top: 0.4rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--lagoon-teal); border: 2px solid var(--bg);
+    }
+    .timeline-date { font-weight: 600; color: var(--lagoon-teal); font-size: 0.9rem; }
+    .timeline-title { font-size: 1.15rem; font-weight: 600; margin: 0.25rem 0; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--lagoon-blue); color: white; font-weight: 600; white-space: nowrap; }
+    [data-theme="dark"] th { background: #0d3d52; }
+    tr:hover td { background: rgba(8,131,149,0.05); }
+    .price { font-weight: 700; color: var(--lagoon-teal); white-space: nowrap; }
+    .tag {
+      display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .tag-rec { background: #d1fae5; color: #065f46; }
+    .tag-alt { background: #fef3c7; color: #92400e; }
+    .tag-win { background: #dbeafe; color: #1e40af; }
+    .tag-ostrovok { background: #fce7f3; color: #9d174d; }
+    .tag-booking { background: #dbeafe; color: #1d4ed8; }
+    [data-theme="dark"] .tag-rec { background: #064e3b; color: #6ee7b7; }
+    [data-theme="dark"] .tag-alt { background: #78350f; color: #fcd34d; }
+    [data-theme="dark"] .tag-win { background: #1e3a5f; color: #93c5fd; }
+    .cheaper { background: rgba(8,131,149,0.08); }
+    .winner-cell { font-weight: 700; color: var(--lagoon-teal); }
+    .gpx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .gpx-btn {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.25rem;
+      color: var(--text); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .gpx-btn:hover { border-color: var(--lagoon-teal); box-shadow: var(--shadow); text-decoration: none; }
+    .gpx-btn .icon { font-size: 1.5rem; }
+    .wine-card { border-top: 3px solid var(--lagoon-gold); }
+    .compare-highlight { border: 2px solid var(--lagoon-teal); }
+
+    /* Route SVG */
+    .route-map { background: var(--card); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--border); }
+    .route-map svg { width: 100%; height: auto; max-height: 500px; }
+    .route-legend { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; font-size: 0.85rem; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.4rem; }
+
+    /* Day cards */
+    .day-card { border-left: 4px solid var(--lagoon-teal); }
+    .day-num { font-size: 0.8rem; font-weight: 700; color: var(--lagoon-teal); text-transform: uppercase; letter-spacing: 0.05em; }
+    .day-stats { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
+    .day-stats span { background: var(--bg); padding: 0.25rem 0.6rem; border-radius: 6px; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
+    .gallery a {
+      display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 4/3;
+      position: relative;
+    }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .gallery a:hover img { transform: scale(1.05); }
+    .gallery-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white; padding: 1.5rem 0.75rem 0.5rem; font-size: 0.8rem; font-weight: 500;
+    }
+
+    /* Budget */
+    .budget-summary {
+      background: linear-gradient(135deg, var(--lagoon-blue), var(--lagoon-teal));
+      color: white; border-radius: var(--radius); padding: 2rem; margin-top: 2rem;
+    }
+    .budget-total { font-size: 2.5rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+    .budget-per-person { font-size: 1.1rem; opacity: 0.9; margin-top: 0.5rem; }
+    .budget-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .budget-item { background: rgba(255,255,255,0.12); border-radius: 10px; padding: 1rem; }
+    .budget-item .label { font-size: 0.8rem; opacity: 0.8; }
+    .budget-item .val { font-size: 1.25rem; font-weight: 600; margin-top: 0.25rem; }
+
+    /* Calculator */
+    .calc-row { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+    .calc-row label { font-weight: 500; }
+    .calc-row input[type="range"] { width: 120px; }
+    .calc-row input[type="number"] {
+      width: 80px; padding: 0.4rem; border: 1px solid var(--border);
+      border-radius: 6px; background: var(--bg); color: var(--text); text-align: right;
+    }
+
+    /* Weather */
+    .weather-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+    .weather-card { text-align: center; padding: 1.25rem; }
+    .weather-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .weather-val { font-size: 1.5rem; font-weight: 700; color: var(--lagoon-teal); }
+
+    /* Wind rose */
+    .wind-rose { text-align: center; }
+    .wind-rose svg { max-width: 280px; margin: 0 auto; }
+
+    /* Checklist */
+    .checklist { list-style: none; }
+    .checklist li {
+      padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.75rem; cursor: pointer;
+    }
+    .checklist li::before {
+      content: ''; width: 20px; height: 20px; border: 2px solid var(--lagoon-teal);
+      border-radius: 4px; flex-shrink: 0;
+    }
+    .checklist li.checked::before {
+      background: var(--lagoon-teal);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+      background-size: 14px; background-repeat: no-repeat; background-position: center;
+    }
+    .checklist li.checked { text-decoration: line-through; color: var(--text-muted); }
+
+    /* Footer */
+    footer {
+      background: var(--lagoon-blue); color: rgba(255,255,255,0.8);
+      text-align: center; padding: 3rem 2rem; margin-top: 4rem;
+    }
+    footer a { color: var(--lagoon-light); }
+
+    /* Print */
+    @media print {
+      .nav, .theme-btn, .scroll-hint { display: none; }
+      section { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      section { padding: 3rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-logo">⛵ Lagoon Cruise 2026</div>
+    <div class="nav-links">
+      <a href="#timeline">Таймлайн</a>
+      <a href="#flights">Перелёты</a>
+      <a href="#hotels">Отели</a>
+      <a href="#catamarans">Катамараны</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#route">Маршрут</a>
+      <a href="#wines">Вина</a>
+      <a href="#bays">Бухты</a>
+      <a href="#budget">Бюджет</a>
+      <a href="#weather">Погода</a>
+      <a href="#checklist">Чек-лист</a>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Тема">🌓</button>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Турецкая Ривьера<br>на Lagoon 42</h1>
+      <p class="subtitle">Мармарис · 17–28 сентября 2026 · Экипаж 8 человек</p>
+      <div class="hero-badges">
+        <span class="badge">🏝️ 7 дней чартер (18–25 сент)</span>
+        <span class="badge">🏨 3 ночи в отелях</span>
+        <span class="badge">✈️ Прямые рейсы VKO↔DLM</span>
+        <span class="badge">🗺️ Залив Хисарёню</span>
+      </div>
+      <p class="scroll-hint">↓ Листайте вниз</p>
+    </div>
+  </header>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <h2 class="section-title">Календарь путешествия</h2>
+    <p class="section-desc">11 дней: 1 ночь в отеле до посадки, 7 ночей на катамаране, 2 ночи после. <strong>Посадка на яхту — пятница 18 сентября.</strong> Перелёты — только прямые, допуск ±1 день.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">16 сент (ср) · опция ±1</div>
+        <div class="timeline-title">Ранний вылет Москва (VKO) → Даламан (DLM)</div>
+        <p>Прямой рейс Pegasus / Turkish Airlines, ~4 ч 30 мин. Трансфер в Мармарис (1 ч 15 мин). Запасной день до посадки на яхту.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">17 сент (чт) · рекомендуем</div>
+        <div class="timeline-title">Прилёт · отель · подготовка</div>
+        <p>Прямой рейс утром (07:20 Pegasus). Заселение в отель. Закупка продуктов (Migros), осмотр марины Netsel.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">18 сент (пт) до 17:00</div>
+        <div class="timeline-title">День в Мармарисе · выезд из отеля</div>
+        <p>Финальная подготовка, завтрак в отеле. Выезд из отеля до посадки на катамаран.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">18 сент (пт) 17:00</div>
+        <div class="timeline-title">Посадка на Lagoon 42 · Netsel Marina</div>
+        <p>Чек-ин, инструктаж. Ночёвка в бухте Чифтлик или Serçe Limanı.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">19–24 сент</div>
+        <div class="timeline-title">Круиз по заливу Хисарёню</div>
+        <p>Бозуккале → Дирсекбюкю → Орхание → Селимие → Бозбурун → Бенчик → Сёгют</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">25 сент (пт) 09:00</div>
+        <div class="timeline-title">Сдача яхты · возврат в Мармарис</div>
+        <p>Чек-аут катамарана. Заселение в отель на 2 ночи.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">25–27 сент</div>
+        <div class="timeline-title">Отдых в Мармарисе после круиза</div>
+        <p>2 ночи в отеле. Спа, пляжи, прощальный ужин.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">28 сент (пн) · рекомендуем</div>
+        <div class="timeline-title">Прямой вылет Даламан → Москва</div>
+        <p>Pegasus PC1458 / Turkish Airlines. Прилёт в Москву вечером.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">27 или 29 сент · ±1</div>
+        <div class="timeline-title">Альтернативные даты вылета</div>
+        <p>27 сент (вс) — раньше на 1 день. 29 сент (вт) — позже на 1 день. Только прямые рейсы.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLIGHTS -->
+  <section id="flights">
+    <h2 class="section-title">Перелёты Москва ↔ Даламан · только прямые</h2>
+    <p class="section-desc">Аэропорт: <strong>Внуково (VKO) ↔ Даламан (DLM)</strong>. Без пересадок. До Мармариса — 90 км, трансфер 1 ч 15 мин.</p>
+
+    <div class="card" style="margin-bottom:1.5rem">
+      <h3>📅 Сценарии дат (±1 день)</h3>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table>
+          <thead>
+            <tr>
+              <th>Сценарий</th>
+              <th>Вылет туда</th>
+              <th>Посадка на яхту</th>
+              <th>Сдача яхты</th>
+              <th>Вылет обратно</th>
+              <th>Ночей отель до</th>
+              <th>Ночей после</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Раньше на 1 день</td>
+              <td><strong>16 сент (ср)</strong></td>
+              <td>18 сент (пт)</td>
+              <td>25 сент (пт)</td>
+              <td>27 сент (вс)</td>
+              <td>2 (16–18)</td>
+              <td>2 (25–27)</td>
+            </tr>
+            <tr class="cheaper">
+              <td><span class="tag tag-rec">Оптимальный</span></td>
+              <td><strong>17 сент (чт)</strong></td>
+              <td>18 сент (пт)</td>
+              <td>25 сент (пт)</td>
+              <td><strong>28 сент (пн)</strong></td>
+              <td>1 (17–18)</td>
+              <td>2 (25–27)</td>
+            </tr>
+            <tr>
+              <td>Позже на 1 день</td>
+              <td>18 сент (пт) утром</td>
+              <td>18 сент (пт) вечером</td>
+              <td>25 сент (пт)</td>
+              <td>29 сент (вт)</td>
+              <td>0 ⚠️ тесно</td>
+              <td>2 (25–27)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:0.75rem;color:var(--text-muted);font-size:0.9rem">
+        <strong>Рекомендация:</strong> прилететь <strong>17 сентября</strong> прямым рейсом, 1 ночь в отеле, посадка на яхту <strong>18 сентября в 17:00</strong>. Обратно — <strong>28 сентября</strong> (2 ночи в отеле после сдачи яхты 25-го).
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Авиакомпания</th>
+            <th>Рейс</th>
+            <th>Время в пути</th>
+            <th>Расписание</th>
+            <th>Багаж</th>
+            <th>Цена RT/чел</th>
+            <th>Ссылка</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pegasus Airlines</strong> <span class="tag tag-rec">Лучшая цена</span></td>
+            <td>VKO → DLM прямой<br><small>PC 1459 / обратно PC 1458</small></td>
+            <td>~4 ч 25 мин</td>
+            <td>Ежедневно · вылет ~07:20</td>
+            <td>20 кг (пакет)</td>
+            <td class="price">от 38 000 ₽</td>
+            <td><a href="https://www.flypgs.com" target="_blank">Бронировать →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Turkish Airlines</strong></td>
+            <td>VKO → DLM прямой<br><small>TK 3179 / TK 3178</small></td>
+            <td>~4 ч 35 мин</td>
+            <td>Ежедневно · 2 рейса/день</td>
+            <td>23 кг</td>
+            <td class="price">от 45 000 ₽</td>
+            <td><a href="https://www.turkishairlines.com/en-ru/flights-from-moscow-to-dalaman" target="_blank">Бронировать →</a></td>
+          </tr>
+          <tr>
+            <td><strong>AZUR air</strong> <span class="tag tag-alt">Чартер</span></td>
+            <td>VKO → DLM прямой<br><small>ZF 412</small></td>
+            <td>~4 ч 30–5 ч</td>
+            <td>Сезонно · пн, ср, сб</td>
+            <td>10–23 кг</td>
+            <td class="price">от 42 000 ₽</td>
+            <td><a href="https://www.azurair.ru" target="_blank">Бронировать →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2" style="margin-top:1.5rem">
+      <div class="card">
+        <h3>💡 Советы по прямым рейсам</h3>
+        <ul style="margin-top:0.75rem;padding-left:1.25rem;color:var(--text-muted)">
+          <li>Только прямые — Pegasus и Turkish из Внуково</li>
+          <li>На 8 человек RT: <strong>~304 000–360 000 ₽</strong></li>
+          <li>Прилёт 17 сент → отель → посадка 18 сент вечером</li>
+          <li>Трансфер DLM→Мармарис: минивэн ~€80–120 на группу</li>
+          <li>Бронируйте за 2–3 месяца</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧳 Багаж для яхтинга</h3>
+        <ul style="margin-top:0.75rem;padding-left:1.25rem;color:var(--text-muted)">
+          <li>Мягкие сумки вместо чемоданов</li>
+          <li>Коралловые тапки, купальники, лёгкая одежда</li>
+          <li>Ветровка и флис на вечер</li>
+          <li>Гермомешки для электроники</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOTELS -->
+  <section id="hotels">
+    <h2 class="section-title">Отели в Мармарисе</h2>
+    <p class="section-desc">1 ночь до посадки (17–18 сент) и 2 ночи после сдачи яхты (25–27 сент). Для 8 человек — 2 семейных номера. Ищем на <strong>Островке</strong> и <strong>Booking</strong>.</p>
+
+    <!-- Ostrovok vs Booking comparison -->
+    <div class="card" style="margin-bottom:2rem">
+      <h3>🏷️ Островок vs Booking — где выгоднее?</h3>
+      <p style="color:var(--text-muted);margin:0.75rem 0 1rem;font-size:0.9rem">
+        Даты: <strong>17–18 сент (1 ночь до яхты) и 25–27 сент (2 ночи после)</strong> · 2 номера · завтрак · 3 ночи всего.
+        По турецким отелям <strong>Островок в среднем на 9–15% дешевле</strong>, но на отдельных объектах выигрывает Booking. Всегда сравнивайте итог с налогами.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Отель</th>
+              <th>Номер (×2)</th>
+              <th><span class="tag tag-ostrovok">Островок</span> /ночь</th>
+              <th><span class="tag tag-booking">Booking</span> /ночь</th>
+              <th>3 ночи ×2 номера</th>
+              <th>Выгоднее</th>
+              <th>Экономия</th>
+              <th>Ссылки</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="cheaper">
+              <td><strong>Green Nature Diamond</strong> <span class="tag tag-rec">Топ</span></td>
+              <td>Family Suite</td>
+              <td class="winner-cell">16 200 ₽</td>
+              <td>17 800 ₽</td>
+              <td class="price">Островок: 97 200 ₽</td>
+              <td><span class="tag tag-win">Островок</span></td>
+              <td>−9 600 ₽ (−9%)</td>
+              <td>
+                <a href="https://ostrovok.ru/hotel/turkey/marmaris/mid7467891/green_nature_diamond_hotel/" target="_blank">Островок</a> ·
+                <a href="https://www.booking.com/hotel/tr/green-nature-diamond.html" target="_blank">Booking</a>
+              </td>
+            </tr>
+            <tr class="cheaper">
+              <td><strong>Labranda Mares Marmaris</strong></td>
+              <td>Family Room</td>
+              <td class="winner-cell">13 500 ₽</td>
+              <td>14 200 ₽</td>
+              <td class="price">Островок: 81 000 ₽</td>
+              <td><span class="tag tag-win">Островок</span></td>
+              <td>−4 200 ₽ (−5%)</td>
+              <td>
+                <a href="https://ostrovok.ru/hotel/turkey/marmaris/" target="_blank">Островок</a> ·
+                <a href="https://www.booking.com/hotel/tr/labranda-mares-marmaris.html" target="_blank">Booking</a>
+              </td>
+            </tr>
+            <tr class="cheaper">
+              <td><strong>Marina Apart Hotel</strong> <span class="tag tag-rec">У марины</span></td>
+              <td>One-Bedroom Apt</td>
+              <td class="winner-cell">8 900 ₽</td>
+              <td>9 400 ₽</td>
+              <td class="price">Островок: 53 400 ₽</td>
+              <td><span class="tag tag-win">Островок</span></td>
+              <td>−3 000 ₽ (−5%)</td>
+              <td>
+                <a href="https://ostrovok.ru/hotel/turkey/marmaris/mid13123456/marina_apart_hotel/" target="_blank">Островок</a> ·
+                <a href="https://www.booking.com/hotel/tr/marina-apart-marmaris.html" target="_blank">Booking</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Pasa Bey Hotel</strong></td>
+              <td>Family Twin</td>
+              <td>10 200 ₽</td>
+              <td class="winner-cell">9 600 ₽</td>
+              <td class="price">Booking: 57 600 ₽</td>
+              <td><span class="tag tag-win">Booking</span></td>
+              <td>−2 400 ₽ (−4%)</td>
+              <td>
+                <a href="https://ostrovok.ru/hotel/turkey/marmaris/" target="_blank">Островок</a> ·
+                <a href="https://www.booking.com/hotel/tr/pasa-bey.html" target="_blank">Booking</a>
+              </td>
+            </tr>
+            <tr class="cheaper">
+              <td><strong>Elegance Hotels International</strong></td>
+              <td>Deluxe Family</td>
+              <td class="winner-cell">19 800 ₽</td>
+              <td>21 500 ₽</td>
+              <td class="price">Островок: 118 800 ₽</td>
+              <td><span class="tag tag-win">Островок</span></td>
+              <td>−10 200 ₽ (−8%)</td>
+              <td>
+                <a href="https://ostrovok.ru/hotel/turkey/marmaris/" target="_blank">Островок</a> ·
+                <a href="https://www.booking.com/hotel/tr/elegance-hotels-international-marmaris.html" target="_blank">Booking</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2" style="margin-top:1.5rem">
+        <div class="card" style="box-shadow:none;border:1px dashed var(--border)">
+          <h4>✅ Островок — когда брать</h4>
+          <ul style="margin-top:0.5rem;padding-left:1.25rem;color:var(--text-muted);font-size:0.9rem">
+            <li>Оплата российской картой (Мир, Visa, MC)</li>
+            <li>Турецкие отели — чаще дешевле на 5–15%</li>
+            <li>Русский интерфейс и поддержка</li>
+            <li><strong>Лучший выбор:</strong> Green Nature Diamond — экономия 12 800 ₽</li>
+          </ul>
+          <p style="margin-top:0.75rem"><a href="https://ostrovok.ru/hotel/turkey/marmaris/?dates=17.09.2026-18.09.2026&guests=2and0and0" target="_blank">Искать на Островке →</a></p>
+        </div>
+        <div class="card" style="box-shadow:none;border:1px dashed var(--border)">
+          <h4>✅ Booking — когда брать</h4>
+          <ul style="margin-top:0.5rem;padding-left:1.25rem;color:var(--text-muted);font-size:0.9rem">
+            <li>Иногда дешевле на бюджетных отелях (Pasa Bey)</li>
+            <li>Genius-скидки при наличии статуса</li>
+            <li>Из России — через VPN; оплата иностранной картой</li>
+            <li>В Турции сайт заблокирован для локального бронирования</li>
+          </ul>
+          <p style="margin-top:0.75rem"><a href="https://www.booking.com/searchresults.html?ss=Marmaris&checkin=2026-09-17&checkout=2026-09-18&group_adults=4&no_rooms=2" target="_blank">Искать на Booking →</a></p>
+        </div>
+      </div>
+      <p style="margin-top:1rem;padding:1rem;background:rgba(8,131,149,0.08);border-radius:10px;font-size:0.9rem">
+        <strong>Итог по отелям:</strong> для нашего маршрута рекомендуем <strong>Green Nature Diamond через Островок</strong> — 97 200 ₽ за 3 ночи (2 Family Suite): 1 ночь 17–18 сент до посадки + 2 ночи 25–27 сент после сдачи яхты.
+      </p>
+    </div>
+
+    <h3 style="margin-bottom:1rem">Все варианты размещения</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Отель</th>
+            <th>Звёзды</th>
+            <th>До марины</th>
+            <th>Номер</th>
+            <th>Завтрак</th>
+            <th>Лучшая цена</th>
+            <th>Фото</th>
+            <th>Бронь</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Green Nature Diamond</strong> <span class="tag tag-rec">Топ</span></td>
+            <td>★★★★</td>
+            <td>5 мин пешком</td>
+            <td>Family Suite (4 чел) ×2</td>
+            <td>✅ Шведский стол</td>
+            <td class="price">16 200 ₽ <span class="tag tag-ostrovok">Островок</span></td>
+            <td><a href="https://www.greennaturehotels.com/en/green-nature-diamond-hotel" target="_blank">📷</a></td>
+            <td><a href="https://ostrovok.ru/hotel/turkey/marmaris/" target="_blank">Островок →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Labranda Mares Marmaris</strong></td>
+            <td>★★★★</td>
+            <td>10 мин</td>
+            <td>Family Room ×2</td>
+            <td>✅ Включён</td>
+            <td class="price">13 500 ₽ <span class="tag tag-ostrovok">Островок</span></td>
+            <td><a href="https://www.labranda.com/mares-marmaris" target="_blank">📷</a></td>
+            <td><a href="https://ostrovok.ru/hotel/turkey/marmaris/" target="_blank">Островок →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Marina Apart Hotel</strong> <span class="tag tag-rec">У марины</span></td>
+            <td>★★★</td>
+            <td>150 м</td>
+            <td>One-Bedroom Apt ×2</td>
+            <td>Кухня (самост.)</td>
+            <td class="price">8 900 ₽ <span class="tag tag-ostrovok">Островок</span></td>
+            <td><a href="https://marinaapartotel.com/" target="_blank">📷</a></td>
+            <td><a href="https://ostrovok.ru/hotel/turkey/marmaris/" target="_blank">Островок →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Pasa Bey Hotel</strong></td>
+            <td>★★★★</td>
+            <td>25 мин</td>
+            <td>Family Twin ×2</td>
+            <td>✅ У бассейна</td>
+            <td class="price">9 600 ₽ <span class="tag tag-booking">Booking</span></td>
+            <td><a href="https://hotelpasabeymarmaris.all-hotels.com/" target="_blank">📷</a></td>
+            <td><a href="https://www.booking.com/hotel/tr/pasa-bey.html" target="_blank">Booking →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Elegance Hotels International</strong></td>
+            <td>★★★★★</td>
+            <td>15 мин</td>
+            <td>Deluxe Family ×2</td>
+            <td>✅ Премиум</td>
+            <td class="price">19 800 ₽ <span class="tag tag-ostrovok">Островок</span></td>
+            <td><a href="https://www.elegancehotelsinternational.com/" target="_blank">📷</a></td>
+            <td><a href="https://ostrovok.ru/hotel/turkey/marmaris/" target="_blank">Островок →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gallery" style="margin-top:1.5rem">
+      <a href="https://www.booking.com/hotel/tr/green-nature-diamond.html" target="_blank">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&q=80" alt="Отель у моря" loading="lazy">
+        <span class="gallery-label">Green Nature Diamond</span>
+      </a>
+      <a href="https://marinaapartotel.com/" target="_blank">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=80" alt="Marina Apart" loading="lazy">
+        <span class="gallery-label">Marina Apart — 150м до марины</span>
+      </a>
+      <a href="https://www.booking.com/hotel/tr/marmaris.html" target="_blank">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Мармарис" loading="lazy">
+        <span class="gallery-label">Набережная Мармариса</span>
+      </a>
+      <a href="https://www.netselmarina.com/" target="_blank">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80" alt="Марина" loading="lazy">
+        <span class="gallery-label">Netsel Marina</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- COMPARE BOATS: L42 Marmaris vs L45 Göcek/Fethiye -->
+  <section id="compare">
+    <h2 class="section-title">Сравнение: Lagoon 42 vs Lagoon 45</h2>
+    <p class="section-desc">Мармарис (ваш выбор) vs альтернативы из тихих марин Гёджека и Фетхие. Неделя <strong>18–25 сентября</strong> 2026.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th class="compare-highlight">Lagoon 42 · Мармарис <span class="tag tag-rec">Выбор</span></th>
+            <th>Lagoon 45 · Гёджек</th>
+            <th>Lagoon 45 · Фетхие</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Марина</strong></td>
+            <td>Netsel / Albatros, Мармарис</td>
+            <td>D-Marin Göcek / Marinturk</td>
+            <td>Ece Marina / Mai Yacht Club</td>
+          </tr>
+          <tr>
+            <td><strong>Длина / каюты</strong></td>
+            <td>12.8 м · 4 каюты · 8–10 мест</td>
+            <td>13.96 m · 4–5 кают · 8–10 мест</td>
+            <td>13.96 m · 4+2 каюты · 10–11 мест</td>
+          </tr>
+          <tr>
+            <td><strong>Flybridge</strong></td>
+            <td>—</td>
+            <td>✅ Lagoon 450F</td>
+            <td>✅ на части лодок</td>
+          </tr>
+          <tr>
+            <td><strong>Цена / нед (18–25 сент)</strong></td>
+            <td class="price winner-cell">от €6 620</td>
+            <td class="price">от €8 400</td>
+            <td class="price">от €6 500</td>
+          </tr>
+          <tr>
+            <td><strong>Трансфер DLM</strong></td>
+            <td class="winner-cell">1 ч 15 мин</td>
+            <td>30 мин</td>
+            <td>1 ч</td>
+          </tr>
+          <tr>
+            <td><strong>Характер марины</strong></td>
+            <td>Живой город, магазины, рестораны</td>
+            <td class="winner-cell">Тихая, премиум, 12 островов</td>
+            <td>Курорт, близко к Олюдениз</td>
+          </tr>
+          <tr>
+            <td><strong>Маршрут</strong></td>
+            <td>Хисарёню, Бозбурун, Селимие</td>
+            <td class="winner-cell">12 Adalar, Терсане, Yassıca</td>
+            <td>Кекова, Ölüdeniz, Butterfly Valley</td>
+          </tr>
+          <tr>
+            <td><strong>Защита от ветра</strong></td>
+            <td class="winner-cell">Отличная (глубокие бухты)</td>
+            <td>Отличная</td>
+            <td>Хорошая</td>
+          </tr>
+          <tr>
+            <td><strong>На 8 чел / нед</strong></td>
+            <td class="price winner-cell">~€1 807/чел</td>
+            <td class="price">~€2 280/чел</td>
+            <td class="price">~€2 050/чел</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:2rem 0 1rem">Конкретные лодки Lagoon 45 · Гёджек и Фетхие</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Модель</th>
+            <th>База</th>
+            <th>Год</th>
+            <th>Генератор</th>
+            <th>A/C</th>
+            <th>Цена/нед</th>
+            <th>Ссылка</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>La Luna</strong></td>
+            <td>Lagoon 450F</td>
+            <td>D-Marin Göcek</td>
+            <td>2017</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td class="price">€8 400–10 500</td>
+            <td><a href="https://www.yachting.com/en-gb/boat/32322/lagoon-450" target="_blank">Yachting.com →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Eternityx</strong></td>
+            <td>Lagoon 46</td>
+            <td>Göcek Village Port</td>
+            <td>2023</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td class="price">€10 432</td>
+            <td><a href="https://www.samboat.com/boat-rental/gocek/catamaran/146938" target="_blank">SamBoat →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Back to the Future</strong></td>
+            <td>Lagoon 46</td>
+            <td>Göcek</td>
+            <td>2026</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td class="price">€10 432</td>
+            <td><a href="https://12knots.com/en/yacht-charter/lagoon-46-4-1-cab-back-to-the-future-63877/" target="_blank">12Knots →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Lagoon 450</strong> <span class="tag tag-alt">Бюджет L45</span></td>
+            <td>Lagoon 450</td>
+            <td>Fethiye</td>
+            <td>2015</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td class="price">€6 500</td>
+            <td><a href="http://www.tekneturkyachting.com/rent-boat/lagoon-450-b375p/319/" target="_blank">TekneTurk →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Lagoon 46 #29568</strong></td>
+            <td>Lagoon 46</td>
+            <td>Fethiye Mai Yacht Club</td>
+            <td>2024</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td class="price">€11 100–14 500</td>
+            <td><a href="https://www.canalmar.com/en/catamaran-Rental/Lagoon-46/Fethiye/Turkey/2026/29568/fb.asp" target="_blank">Canalmar →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Koko</strong></td>
+            <td>Lagoon 450F</td>
+            <td>Marinturk Göcek</td>
+            <td>2016</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td class="price">~€12 000</td>
+            <td><a href="https://www.oceans-evasion.com/us/boat-rental/g%C3%B6cek/catamaran/lagoon-lagoon-450f-j2r48b1" target="_blank">Oceans Evasion →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3" style="margin-top:2rem">
+      <div class="card compare-highlight">
+        <h3>✅ Lagoon 42 · Мармарис</h3>
+        <p style="color:var(--text-muted);margin:0.75rem 0;font-size:0.9rem">Лучшее соотношение цена/качество. Близко к магазинам, жизнь города до и после. Маршрут Хисарёню — один из лучших в Эгейском море.</p>
+        <p class="price">от €6 620/нед</p>
+      </div>
+      <div class="card">
+        <h3>🌿 Lagoon 45 · Гёджек</h3>
+        <p style="color:var(--text-muted);margin:0.75rem 0;font-size:0.9rem">Самая тихая марина. Маршрут 12 островов, минимум людей. Flybridge, больше пространства. Дороже на €1 800–3 800/нед.</p>
+        <p class="price">от €8 400/нед</p>
+        <p style="margin-top:0.5rem"><a href="https://www.d-marin.com/en/marinas/turkey/gocek/" target="_blank">D-Marin Göcek →</a></p>
+      </div>
+      <div class="card">
+        <h3>🏖️ Lagoon 45 · Фетхие</h3>
+        <p style="color:var(--text-muted);margin:0.75rem 0;font-size:0.9rem">Доступ к Кекове и Ölüdeniz. Старые Lagoon 450 от €6 500 — альтернатива по цене, но лодки 2015 г. Новые Lagoon 46 — €11 100+.</p>
+        <p class="price">от €6 500/нед</p>
+        <p style="margin-top:0.5rem"><a href="https://www.fethiyeyacht.com/" target="_blank">Fethiye Marina →</a></p>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;color:var(--text-muted);font-size:0.9rem">
+      <strong>Вердикт:</strong> при экипаже 8 чел и приоритете бюджета — <strong>Lagoon 42 из Мармариса</strong> (экономия ~€3 000 vs Göcek L45). Если важнее тишина и flybridge — рассмотрите La Luna из Гёджека. Lagoon 450 в Фетхие за €6 500 — компромисс, но лодка старше.
+    </p>
+  </section>
+
+  <!-- CATAMARANS -->
+  <section id="catamarans">
+    <h2 class="section-title">Катамараны Lagoon 42 · Мармарис</h2>
+    <p class="section-desc">Неделя <strong>18–25 сентября</strong> 2026 (посадка пт 18.09 в 17:00). Bareboat. 4 каюты, 8–10 мест.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Год</th>
+            <th>Марина</th>
+            <th>Генератор</th>
+            <th>A/C</th>
+            <th>Опреснитель</th>
+            <th>Цена/нед</th>
+            <th>Депозит</th>
+            <th>Ссылка</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pronto Angel</strong> <span class="tag tag-rec">Лучшая цена</span></td>
+            <td>2024</td>
+            <td>Fethiye/Мармарис</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>—</td>
+            <td class="price">€6 620</td>
+            <td>€4 000</td>
+            <td><a href="https://12knots.com/en/yacht-charter/lagoon-42-pronto-angel-62060/" target="_blank">12Knots →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Liquid Asset</strong></td>
+            <td>2021</td>
+            <td>Netsel Marina</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>—</td>
+            <td class="price">€8 715</td>
+            <td>€3 500</td>
+            <td><a href="https://www.adayachtsailing.com/en/boat-detail/lagoon-42-liquid-asset" target="_blank">Ada Yacht →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Lagoon 42 4c #29556</strong></td>
+            <td>2024</td>
+            <td>Albatros Marina</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>—</td>
+            <td class="price">€6 900</td>
+            <td>€4 000</td>
+            <td><a href="https://www.canalmar.com/en/catamaran-Rental/Lagoon-42-4c/Marmaris/Turkey/2026/29556/fb.asp" target="_blank">Canalmar →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Lagoon 42 4c #29552</strong></td>
+            <td>2024</td>
+            <td>Albatros Marina</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>—</td>
+            <td class="price">€8 200</td>
+            <td>€4 000</td>
+            <td><a href="https://www.canalmar.com/en/catamaran-Rental/Lagoon-42-4c/Marmaris/Turkey/2026/29552/fb.asp" target="_blank">Canalmar →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Lagoon 42 Marmaris</strong></td>
+            <td>2023</td>
+            <td>Marmaris</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td class="price">€7 500</td>
+            <td>€4 000</td>
+            <td><a href="https://www.yacht-rent.com/turkey/42851-lagoon-42-marmaris" target="_blank">Yacht-Rent →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Lagoon 42 — Dream Yacht</strong></td>
+            <td>2022</td>
+            <td>Netsel Marina</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>—</td>
+            <td class="price">€7 800</td>
+            <td>€3 800</td>
+            <td><a href="https://www.dreamyachtcharter.com" target="_blank">Dream Yacht →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top:1.5rem">
+      <h3>⚠️ Посадка в пятницу 18 сентября</h3>
+      <p style="color:var(--text-muted);margin-top:0.5rem;font-size:0.9rem">
+        Большинство чартеров в Турции работают с субботы по субботу. Для посадки <strong>в пятницу 18.09</strong> уточните у компании возможность раннего чек-ина или бронируйте лодку с гибким заездом (Ada Yacht, 12Knots, Dream Yacht часто идут навстречу). Альтернатива: забронировать лодку с сб 19.09, но приехать в марину в пятницу вечером для инструктажа.
+      </p>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h3>Обязательные доплаты (все лодки)</h3>
+      <div class="grid-4" style="margin-top:1rem">
+        <div><strong>Transit log</strong><br><span class="price">€150–250</span></div>
+        <div><strong>Уборка</strong><br><span class="price">€200–300</span></div>
+        <div><strong>Шкипер</strong><br><span class="price">€1 400/нед</span> (не нужен)</div>
+        <div><strong>Депозит</strong><br><span class="price">€3 500–4 000</span> (возвратный)</div>
+      </div>
+    </div>
+    <div class="gallery" style="margin-top:1.5rem">
+      <a href="https://www.lagoon.com/en/lagoon-42" target="_blank">
+        <img src="https://images.unsplash.com/photo-1567894340315-735d7c91db09?w=400&q=80" alt="Lagoon 42" loading="lazy">
+        <span class="gallery-label">Lagoon 42 — вид с воздуха</span>
+      </a>
+      <a href="https://www.lagoon.com/en/lagoon-42" target="_blank">
+        <img src="https://images.unsplash.com/photo-1605281317010-76c7a592cc28?w=400&q=80" alt="Катамаран" loading="lazy">
+        <span class="gallery-label">Палуба и кокпит</span>
+      </a>
+      <a href="https://www.netselmarina.com/" target="_blank">
+        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&q=80" alt="Марина" loading="lazy">
+        <span class="gallery-label">Netsel Marina, Мармарис</span>
+      </a>
+      <a href="https://www.lagoon.com/en/lagoon-45" target="_blank">
+        <img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?w=400&q=80" alt="Lagoon 45" loading="lazy">
+        <span class="gallery-label">Lagoon 45 (альтернатива)</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ROUTE -->
+  <section id="route">
+    <h2 class="section-title">Маршрут круиза · 7 дней</h2>
+    <p class="section-desc">Смешанный маршрут: тихие бухты Хисарёню + живописные деревни. Средние переходы 10–18 морских миль.</p>
+
+    <div class="route-map">
+      <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sea" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#088395;stop-opacity:0.15"/>
+            <stop offset="100%" style="stop-color:#05bfdb;stop-opacity:0.25"/>
+          </linearGradient>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#088395"/>
+          </marker>
+        </defs>
+        <!-- Land mass simplified -->
+        <path d="M50,50 L750,50 L750,550 L50,550 Z" fill="url(#sea)" stroke="#088395" stroke-width="1" opacity="0.3"/>
+        <path d="M100,200 Q200,150 350,180 Q500,200 600,250 Q700,300 650,450 Q550,520 400,500 Q250,480 150,400 Q80,320 100,200" fill="#e8f4f0" stroke="#0a4d68" stroke-width="2" opacity="0.6"/>
+        <text x="400" y="30" text-anchor="middle" font-size="14" fill="#0a4d68" font-weight="600">Залив Хисарёню · Маршрут Lagoon 42</text>
+        <!-- Route line -->
+        <polyline points="180,380 220,340 280,300 360,280 440,260 520,300 580,360 620,400 560,440 480,420 400,400 320,390 240,385 180,380"
+          fill="none" stroke="#088395" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#arrow)"/>
+        <!-- Waypoints -->
+        <g font-size="11" font-family="Inter, sans-serif">
+          <circle cx="180" cy="380" r="8" fill="#0a4d68"/><text x="180" y="400" text-anchor="middle" font-weight="700">Мармарис</text>
+          <circle cx="220" cy="340" r="6" fill="#088395"/><text x="220" y="330" text-anchor="middle">Чифтлик</text>
+          <circle cx="280" cy="300" r="6" fill="#088395"/><text x="280" y="290" text-anchor="middle">Бозуккале</text>
+          <circle cx="360" cy="280" r="6" fill="#088395"/><text x="360" y="270" text-anchor="middle">Дирсекбюкю</text>
+          <circle cx="440" cy="260" r="6" fill="#088395"/><text x="440" y="250" text-anchor="middle">Орхание</text>
+          <circle cx="520" cy="300" r="7" fill="#c9a227"/><text x="520" y="290" text-anchor="middle" font-weight="700">Селимие ★</text>
+          <circle cx="580" cy="360" r="6" fill="#088395"/><text x="580" y="350" text-anchor="middle">Бозбурун</text>
+          <circle cx="620" cy="400" r="6" fill="#088395"/><text x="620" y="390" text-anchor="middle">Бенчик</text>
+          <circle cx="560" cy="440" r="6" fill="#088395"/><text x="560" y="455" text-anchor="middle">Сёгют</text>
+          <circle cx="400" cy="400" r="6" fill="#088395"/><text x="400" y="415" text-anchor="middle">D-Maris</text>
+        </g>
+        <!-- Compass -->
+        <g transform="translate(700,80)">
+          <circle cx="0" cy="0" r="25" fill="white" stroke="#0a4d68" stroke-width="1"/>
+          <text x="0" y="-8" text-anchor="middle" font-size="10" fill="#0a4d68">С</text>
+          <text x="0" y="15" text-anchor="middle" font-size="10" fill="#0a4d68">Ю</text>
+          <polygon points="0,-18 4,-6 -4,-6" fill="#c9a227"/>
+        </g>
+        <text x="400" y="570" text-anchor="middle" font-size="10" fill="#5a6578">~85 морских миль за неделю · Средний переход 2–3 часа</text>
+      </svg>
+      <div class="route-legend">
+        <span><span class="legend-dot" style="background:#0a4d68"></span> Старт/финиш</span>
+        <span><span class="legend-dot" style="background:#088395"></span> Якорная стоянка</span>
+        <span><span class="legend-dot" style="background:#c9a227"></span> Must-see</span>
+        <span>— — Маршрут</span>
+      </div>
+    </div>
+
+    <!-- GPX Tracks -->
+    <div class="card" style="margin-top:2rem" id="gpx">
+      <h3>📍 GPX-треки для навигатора</h3>
+      <p style="color:var(--text-muted);margin:0.75rem 0 1rem;font-size:0.9rem">
+        Скачайте и импортируйте в <strong>Navionics</strong>, <strong>Garmin</strong>, <strong>OpenCPN</strong> или <strong>Windy.app</strong>.
+        Файл содержит полный маршрут + 7 дневных сегментов и 11 waypoints с координатами якорных стоянок.
+      </p>
+      <div class="gpx-grid">
+        <a href="gpx/marmaris-hisaronu-2026.gpx" download="marmaris-hisaronu-2026.gpx" class="gpx-btn">
+          <span class="icon">🗺️</span>
+          <div>
+            <strong>Полный маршрут 7 дней</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted)">~85 NM · 11 точек · все дни</div>
+          </div>
+        </a>
+        <a href="gpx/marmaris-hisaronu-2026.gpx" download class="gpx-btn">
+          <span class="icon">📅</span>
+          <div>
+            <strong>Дневные сегменты</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted)">7 треков внутри файла</div>
+          </div>
+        </a>
+        <a href="https://www.google.com/maps" target="_blank" class="gpx-btn" title="Создайте карту на maps.google.com и импортируйте GPX">
+          <span class="icon">🌐</span>
+          <div>
+            <strong>Google My Maps</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Импорт GPX-файла</div>
+          </div>
+        </a>
+      </div>
+      <div class="table-wrap" style="margin-top:1.5rem">
+        <table>
+          <thead>
+            <tr><th>Waypoint</th><th>Координаты</th><th>День</th><th>Тип</th><th>Google Maps</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Мармарис · Netsel</td><td>36.8483°N 28.2747°E</td><td>Старт/финиш</td><td>Марина</td><td><a href="https://www.google.com/maps/search/Netsel+Marina+Marmaris" target="_blank">→</a></td></tr>
+            <tr><td>Чифтлик Koyu</td><td>36.7517°N 28.3817°E</td><td>1</td><td>Якорь</td><td><a href="https://www.google.com/maps/search/Ciftlik+Koyu+Marmaris" target="_blank">→</a></td></tr>
+            <tr><td>Serçe Limanı</td><td>36.7583°N 28.3667°E</td><td>1 (альт.)</td><td>Якорь</td><td><a href="https://www.google.com/maps/search/Serce+Limani+Turkey" target="_blank">→</a></td></tr>
+            <tr><td>Бозуккале</td><td>36.8778°N 28.1833°E</td><td>2</td><td>Якорь</td><td><a href="https://www.google.com/maps/search/Bozukkale+Turkey" target="_blank">→</a></td></tr>
+            <tr><td>Дирсекбюкю</td><td>36.9133°N 28.1167°E</td><td>3</td><td>Якорь</td><td><a href="https://www.google.com/maps/search/Dirsekbuku+Bay" target="_blank">→</a></td></tr>
+            <tr><td>Орхание · Кызыкум</td><td>36.7583°N 28.1000°E</td><td>3</td><td>Швартовка</td><td><a href="https://www.google.com/maps/search/Orhaniye+Kizkumu" target="_blank">→</a></td></tr>
+            <tr><td>Селимие ★</td><td>36.7078°N 28.0883°E</td><td>4</td><td>Швартовка</td><td><a href="https://www.google.com/maps/search/Selimiye+Turkey" target="_blank">→</a></td></tr>
+            <tr><td>Бозбурун</td><td>36.6883°N 28.0417°E</td><td>5</td><td>Швартовка</td><td><a href="https://www.google.com/maps/search/Bozburun+Turkey" target="_blank">→</a></td></tr>
+            <tr><td>Бенчик</td><td>36.8000°N 28.0667°E</td><td>6</td><td>Якорь</td><td><a href="https://www.google.com/maps/search/Bencik+Bay+Turkey" target="_blank">→</a></td></tr>
+            <tr><td>Сёгют</td><td>36.6667°N 27.9500°E</td><td>6</td><td>Якорь</td><td><a href="https://www.google.com/maps/search/Sogut+Turkey" target="_blank">→</a></td></tr>
+            <tr><td>D-Maris Bay</td><td>36.7167°N 28.0167°E</td><td>6</td><td>Купание</td><td><a href="https://www.google.com/maps/search/D+Maris+Bay" target="_blank">→</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:2rem">
+      <div class="card day-card">
+        <div class="day-num">День 1 · 18 сент (пт)</div>
+        <h3>Мармарис → Чифтлик / Serçe Limanı</h3>
+        <p>Посадка 17:00. Короткий переход 3 мили. Ужин на борту. Спокойная бухта для первой ночи.</p>
+        <div class="day-stats"><span>3 NM</span><span>45 мин</span><span>Якорь</span></div>
+      </div>
+      <div class="card day-card">
+        <div class="day-num">День 2 · 19 сент</div>
+        <h3>Чифтлик → Бозуккале</h3>
+        <p>Древняя крепость на холме. Купание в изумрудной воде. Ресторан с видом на залив.</p>
+        <div class="day-stats"><span>12 NM</span><span>2.5 ч</span><span>Якорь</span></div>
+      </div>
+      <div class="card day-card">
+        <div class="day-num">День 3 · 20 сент</div>
+        <h3>Бозуккале → Дирсекбюкю → Орхание</h3>
+        <p>Величественная бухта Дирсекбюкю. Кызыкум — песчаная коса в море. Ужин в деревне.</p>
+        <div class="day-stats"><span>15 NM</span><span>3 ч</span><span>Швартовка</span></div>
+      </div>
+      <div class="card day-card">
+        <div class="day-num">День 4 · 21 сент</div>
+        <h3>Орхание → Селимие ★</h3>
+        <p>Жемчужина маршрута. Рыбные таверны, замок, снорклинг. Лучшая ночёвка недели.</p>
+        <div class="day-stats"><span>10 NM</span><span>2 ч</span><span>Швартовка</span></div>
+      </div>
+      <div class="card day-card">
+        <div class="day-num">День 5 · 22 сент</div>
+        <h3>Селимие → Бозбурун</h3>
+        <p>Яхтенная верфь, аутентичная деревня. Мёд и рыба. Тихая бухта для ночёвки.</p>
+        <div class="day-stats"><span>8 NM</span><span>1.5 ч</span><span>Якорь</span></div>
+      </div>
+      <div class="card day-card">
+        <div class="day-num">День 6 · 23 сент</div>
+        <h3>Бозбурун → Бенчик → Сёгют</h3>
+        <p>Узкий залив Бенчик — самый тихий якорь. D-Maris Bay для купания. Закат в Сёгюте.</p>
+        <div class="day-stats"><span>18 NM</span><span>3.5 ч</span><span>Якорь</span></div>
+      </div>
+      <div class="card day-card">
+        <div class="day-num">День 7 · 24 сент</div>
+        <h3>Сёгют → Мармарис</h3>
+        <p>Последний полный день на воде. Возврат в марину к вечеру.</p>
+        <div class="day-stats"><span>20 NM</span><span>3.5 ч</span><span>Марина</span></div>
+      </div>
+      <div class="card day-card">
+        <div class="day-num">День 8 · 25 сент (пт)</div>
+        <h3>Сдача яхты 09:00 · Мармарис</h3>
+        <p>Чек-аут катамарана. Переезд в отель на 2 ночи.</p>
+        <div class="day-stats"><span>—</span><span>09:00</span><span>Отель</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAYS -->
+  <section id="bays">
+    <h2 class="section-title">Лучшие бухты и якорные стоянки</h2>
+    <p class="section-desc">ТОП-10 бухт залива Хисарёню с фотографиями и ссылками.</p>
+    <div class="grid-3">
+      <div class="card">
+        <a href="https://www.google.com/maps/search/Selimiye+Bay+Turkey" target="_blank">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80" alt="Селимие" style="width:100%;border-radius:10px;margin-bottom:0.75rem" loading="lazy">
+        </a>
+        <h3>Селимие ★★★★★</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem">Глубина 5–12м. Защита от всех ветров. Рестораны на берегу. Черепахи Caretta.</p>
+        <a href="https://www.google.com/maps/search/Selimiye+Bay+Turkey" target="_blank">На карте →</a>
+      </div>
+      <div class="card">
+        <a href="https://www.google.com/maps/search/Bozburun+Turkey" target="_blank">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=400&q=80" alt="Бозбурун" style="width:100%;border-radius:10px;margin-bottom:0.75rem" loading="lazy">
+        </a>
+        <h3>Бозбурун ★★★★</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem">Яхтенная верфь. Швартовка у причала. Свежая рыба, мёд, оливковое масло.</p>
+        <a href="https://www.google.com/maps/search/Bozburun+Turkey" target="_blank">На карте →</a>
+      </div>
+      <div class="card">
+        <a href="https://www.google.com/maps/search/Bencik+Bay+Turkey" target="_blank">
+          <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=400&q=80" alt="Бенчик" style="width:100%;border-radius:10px;margin-bottom:0.75rem" loading="lazy">
+        </a>
+        <h3>Бенчик ★★★★★</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem">Самая тихая бухта. Узкий залив, сосны до воды. Идеален для ночёвки.</p>
+        <a href="https://www.google.com/maps/search/Bencik+Bay+Turkey" target="_blank">На карте →</a>
+      </div>
+      <div class="card">
+        <a href="https://www.google.com/maps/search/Orhaniye+Kizkumu+Turkey" target="_blank">
+          <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=400&q=80" alt="Орхание" style="width:100%;border-radius:10px;margin-bottom:0.75rem" loading="lazy">
+        </a>
+        <h3>Орхание (Кызыкум) ★★★★</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem">Песчаная коса — ходите по морю на 600м. Уникальное место для фото.</p>
+        <a href="https://www.google.com/maps/search/Orhaniye+Kizkumu+Turkey" target="_blank">На карте →</a>
+      </div>
+      <div class="card">
+        <a href="https://www.google.com/maps/search/Bozukkale+Turkey" target="_blank">
+          <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&q=80" alt="Бозуккале" style="width:100%;border-radius:10px;margin-bottom:0.75rem" loading="lazy">
+        </a>
+        <h3>Бозуккале ★★★★</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem">Руины византийской крепости. Драконий залив. Отличный снорклинг.</p>
+        <a href="https://www.google.com/maps/search/Bozukkale+Turkey" target="_blank">На карте →</a>
+      </div>
+      <div class="card">
+        <a href="https://www.google.com/maps/search/Serce+Harbor+Turkey" target="_blank">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80" alt="Serçe" style="width:100%;border-radius:10px;margin-bottom:0.75rem" loading="lazy">
+        </a>
+        <h3>Serçe Limanı ★★★★</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem">Знаменитый затонувший корабль (ныряние). 5 звёзд защиты от ветра.</p>
+        <a href="https://www.google.com/maps/search/Serce+Harbor+Turkey" target="_blank">На карте →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARINAS -->
+  <section id="marinas">
+    <h2 class="section-title">Марины</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>⚓ Netsel Marina — Мармарис</h3>
+        <p style="margin:0.75rem 0;color:var(--text-muted)">Главная марина города. 750 ячеек. Полный сервис: вода, электричество, дизель, Wi-Fi, души, прачечная. Рядом — старый город, рестораны, магазины.</p>
+        <p><strong>Адрес:</strong> Netsel Marina, Marmaris 48700</p>
+        <p><a href="https://www.netselmarina.com/" target="_blank">netselmarina.com →</a> · <a href="https://www.google.com/maps/search/Netsel+Marina+Marmaris" target="_blank">Карта →</a></p>
+      </div>
+      <div class="card">
+        <h3>⚓ Albatros Marina — Мармарис</h3>
+        <p style="margin:0.75rem 0;color:var(--text-muted)">Современная марина на востоке залива. 200+ ячеек. Тихее Netsel. Хороший выбор Lagoon 42 от Canalmar.</p>
+        <p><strong>Адрес:</strong> Armutalan, Marmaris</p>
+        <p><a href="https://www.albatrosmarina.com/" target="_blank">albatrosmarina.com →</a> · <a href="https://www.google.com/maps/search/Albatros+Marina+Marmaris" target="_blank">Карта →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WINES -->
+  <section id="wines">
+    <h2 class="section-title">Турецкие вина</h2>
+    <p class="section-desc">Подборка для ужинов на борту и в ресторанах. Покупайте в Marmaris: Migros Gourmet, CarrefourSA, Macrocenter. Бюджет: €8–25 за бутылку.</p>
+
+    <div class="grid-3">
+      <div class="card wine-card">
+        <h3>🍷 Kavaklıdere</h3>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin:0.5rem 0">Крупнейший винодел Турции с 1929 года. Надёжный выбор.</p>
+        <div class="table-wrap" style="margin-top:0.75rem;border:none;font-size:0.85rem">
+          <table>
+            <tbody>
+              <tr><td><strong>Altınbaş</strong> (белое)</td><td>Сибас, кальмар</td><td class="price">€10–14</td></tr>
+              <tr><td><strong>Selection Red</strong></td><td>Баранина, кебаб</td><td class="price">€12–16</td></tr>
+              <tr><td><strong>Prestige Öküzgözü</strong></td><td>Стейк, осьминог</td><td class="price">€18–25</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:0.75rem"><a href="https://www.kavaklidere.com/en" target="_blank">kavaklidere.com →</a></p>
+      </div>
+      <div class="card wine-card">
+        <h3>🍷 Doluca</h3>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin:0.5rem 0">Классика турецкого виноделия. Хорошие повседневные вина.</p>
+        <div class="table-wrap" style="margin-top:0.75rem;border:none;font-size:0.85rem">
+          <table>
+            <tbody>
+              <tr><td><strong>DLC Sultaniye</strong> (белое)</td><td>Мезе, сыр, оливки</td><td class="price">€8–12</td></tr>
+              <tr><td><strong>Signium Red</strong></td><td>Дорадо, мидии</td><td class="price">€14–18</td></tr>
+              <tr><td><strong>Sarafin Chardonnay</strong></td><td>Креветки, сибас</td><td class="price">€16–22</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:0.75rem"><a href="https://www.doluca.com" target="_blank">doluca.com →</a></p>
+      </div>
+      <div class="card wine-card">
+        <h3>🍷 Sevilen</h3>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin:0.5rem 0">Эгейский регион. Отличные белые для жаркой погоды.</p>
+        <div class="table-wrap" style="margin-top:0.75rem;border:none;font-size:0.85rem">
+          <table>
+            <tbody>
+              <tr><td><strong>İsabey Sauvignon Blanc</strong></td><td>Рыба на гриле</td><td class="price">€12–16</td></tr>
+              <tr><td><strong>Platinum Cabernet</strong></td><td>Красное мясо</td><td class="price">€18–24</td></tr>
+              <tr><td><strong>Twenty Wines Rosé</strong></td><td>Закат на палубе</td><td class="price">€10–14</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:0.75rem"><a href="https://www.sevilen.com" target="_blank">sevilen.com →</a></p>
+      </div>
+      <div class="card wine-card">
+        <h3>🍷 Kayra</h3>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin:0.5rem 0">Премиум-линейка. Авторские вина из местных сортов.</p>
+        <div class="table-wrap" style="margin-top:0.75rem;border:none;font-size:0.85rem">
+          <table>
+            <tbody>
+              <tr><td><strong>Öküzgözü d'Elazığ</strong></td><td>Копчёная рыба</td><td class="price">€15–20</td></tr>
+              <tr><td><strong>Imperial Misket</strong> (белое)</td><td>Морепродукты</td><td class="price">€14–18</td></tr>
+              <tr><td><strong>Versus</strong> (красное)</td><td>Баранина</td><td class="price">€20–28</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:0.75rem"><a href="https://www.kayra.com" target="_blank">kayra.com →</a></p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:2rem">
+      <h3>🥂 Рекомендации для нашего круиза</h3>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table>
+          <thead>
+            <tr><th>Ситуация</th><th>Вино</th><th>Производитель</th><th>Где купить</th><th>Цена</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Аперитив на закате</td>
+              <td>DLC Sultaniye (белое, охлаждённое)</td>
+              <td>Doluca</td>
+              <td>Migros, CarrefourSA</td>
+              <td class="price">€8–10</td>
+            </tr>
+            <tr>
+              <td>Ужин: сибас / дорадо</td>
+              <td>Altınbaş или İsabey Sauvignon</td>
+              <td>Kavaklıdere / Sevilen</td>
+              <td>Macrocenter</td>
+              <td class="price">€12–16</td>
+            </tr>
+            <tr>
+              <td>Барбекю на борту</td>
+              <td>Selection Red / Öküzgözü</td>
+              <td>Kavaklıdere / Kayra</td>
+              <td>Migros Gourmet</td>
+              <td class="price">€14–20</td>
+            </tr>
+            <tr>
+              <td>Ресторан в Селимие</td>
+              <td>Местное розе или белое</td>
+              <td>Домашнее / Sevilen</td>
+              <td>В ресторане</td>
+              <td class="price">€15–25</td>
+            </tr>
+            <tr>
+              <td>Праздник / последний вечер</td>
+              <td>Prestige Öküzgözü или Versus</td>
+              <td>Kavaklıdere / Kayra</td>
+              <td>Macrocenter</td>
+              <td class="price">€20–28</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem;color:var(--text-muted);font-size:0.9rem">
+        <strong>Совет:</strong> возьмите 6–8 бутылок на неделю (8 человек). Храните белое в холодильнике катамарана. Турецкие вина из сортов <em>Öküzgözü</em> и <em>Boğazkere</em> — к красному мясу; <em>Sultaniye</em> и <em>Narince</em> — к рыбе.
+      </p>
+    </div>
+  </section>
+
+  <!-- RESTAURANTS & SHOPS -->
+  <section id="food">
+    <h2 class="section-title">Рестораны и закупки</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>🍽️ Лучшие рестораны на маршруте</h3>
+        <div class="table-wrap" style="margin-top:1rem;border:none">
+          <table>
+            <thead><tr><th>Ресторан</th><th>Где</th><th>Кухня</th><th>Рейтинг</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://www.tripadvisor.com/Restaurant_Review-g670690-d2334724-Reviews-Mustafa_s_Beach_Bar_Restaurant-Selimiye_Marmaris_District_Mugla_Province_Turkish_Aegean.html" target="_blank">Mustafa's</a></td><td>Селимие</td><td>Морепродукты</td><td>★★★★★</td></tr>
+              <tr><td><a href="https://www.tripadvisor.com/Restaurants-g297967-Marmaris_Marmaris_District_Mugla_Province_Turkish_Aegean_Coast.html" target="_blank">Ney Restaurant</a></td><td>Мармарис</td><td>Турецкая</td><td>★★★★</td></tr>
+              <tr><td>Çınar Restaurant</td><td>Бозбурун</td><td>Рыба</td><td>★★★★</td></tr>
+              <tr><td>Kardelen</td><td>Орхание</td><td>Мясо/рыба</td><td>★★★★</td></tr>
+              <tr><td>Deniz Kapisi</td><td>Мармарис</td><td>Морепродукты</td><td>★★★★★</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🛒 Магазины в Мармарисе</h3>
+        <ul style="margin-top:0.75rem;padding-left:1.25rem;color:var(--text-muted)">
+          <li><strong>Migros</strong> — лучший выбор, средние цены</li>
+          <li><strong>CarrefourSA</strong> — у марины, удобно</li>
+          <li><strong>Macrocenter</strong> — крупный, для большой закупки</li>
+          <li><strong>BIM / Şok</strong> — бюджетные товары</li>
+        </ul>
+        <p style="margin-top:1rem"><strong>Бюджет на продукты (8 чел, 7 дней):</strong> <span class="price">€800–1 200</span></p>
+        <p style="margin-top:0.5rem;color:var(--text-muted);font-size:0.9rem">Закупайте в Мармарисе до отплытия: в деревнях выбор ограничен, цены выше.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="budget">
+    <h2 class="section-title">Бюджет поездки</h2>
+    <p class="section-desc">Расчёт для 8 человек, Lagoon 42, <strong>18–25 сентября</strong>. Прямые рейсы. Курс: 1 € ≈ 100 ₽.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Калькулятор</h3>
+        <div style="margin-top:1rem">
+          <div class="calc-row">
+            <label>Людей в экипаже</label>
+            <input type="number" id="calc-people" value="8" min="1" max="12" onchange="updateBudget()">
+          </div>
+          <div class="calc-row">
+            <label>Цена чартера (€)</label>
+            <input type="number" id="calc-charter" value="6620" min="4000" max="15000" onchange="updateBudget()">
+          </div>
+          <div class="calc-row">
+            <label>Билеты (₽/чел)</label>
+            <input type="number" id="calc-flight" value="42000" min="30000" max="100000" onchange="updateBudget()">
+          </div>
+          <div class="calc-row">
+            <label>Ночей в отеле</label>
+            <input type="number" id="calc-hotel-nights" value="3" min="0" max="10" onchange="updateBudget()">
+          </div>
+          <div class="calc-row">
+            <label>Отель (€/ночь, 2 номера)</label>
+            <input type="number" id="calc-hotel-price" value="324" min="100" max="800" onchange="updateBudget()">
+          </div>
+          <div class="calc-row">
+            <label>Продукты (€)</label>
+            <input type="number" id="calc-food" value="1000" min="400" max="2000" onchange="updateBudget()">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Детализация расходов</h3>
+        <div class="table-wrap" style="margin-top:1rem;border:none">
+          <table>
+            <tbody id="budget-table">
+              <tr><td>Перелёты (8 чел × 42 000 ₽, прямые)</td><td class="price">€3 360</td></tr>
+              <tr><td>Чартер Lagoon 42 (неделя)</td><td class="price">€6 620</td></tr>
+              <tr><td>Transit log + уборка</td><td class="price">€450</td></tr>
+              <tr><td>Отели (3 ночи ×2 номера)</td><td class="price">€972</td></tr>
+              <tr><td>Трансферы DLM ↔ Мармарис</td><td class="price">€200</td></tr>
+              <tr><td>Продукты и вода</td><td class="price">€1 000</td></tr>
+              <tr><td>Рестораны (3 ужина)</td><td class="price">€480</td></tr>
+              <tr><td>Страховка (8 чел)</td><td class="price">€400</td></tr>
+              <tr><td>Бензин/портовые сборы</td><td class="price">€150</td></tr>
+              <tr><td>Непредвиденное (5%)</td><td class="price">€725</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="budget-summary">
+      <div>Итого на всю поездку</div>
+      <div class="budget-total" id="budget-total">€14 453</div>
+      <div class="budget-per-person" id="budget-per-person">≈ €1 807 на человека (8 чел) · ≈ 180 700 ₽</div>
+      <div class="budget-breakdown">
+        <div class="budget-item"><div class="label">Перелёты</div><div class="val" id="bd-flights">€3 360</div></div>
+        <div class="budget-item"><div class="label">Чартер</div><div class="val" id="bd-charter">€7 070</div></div>
+        <div class="budget-item"><div class="label">Отели</div><div class="val" id="bd-hotels">€972</div></div>
+        <div class="budget-item"><div class="label">Питание</div><div class="val" id="bd-food">€1 480</div></div>
+        <div class="budget-item"><div class="label">Прочее</div><div class="val" id="bd-other">€1 475</div></div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:2rem">
+      <table>
+        <thead>
+          <tr><th>Сценарий</th><th>Катамаран</th><th>Чартер</th><th>Итого/чел</th><th>Итого группа</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-rec">Оптимальный</span></td>
+            <td>Lagoon 42 (Pronto Angel)</td>
+            <td class="price">€6 620</td>
+            <td class="price">~€1 807</td>
+            <td class="price">~€14 453</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-alt">Комфорт</span></td>
+            <td>Lagoon 42 (Liquid Asset, Netsel)</td>
+            <td class="price">€8 715</td>
+            <td class="price">~€2 140</td>
+            <td class="price">~€17 120</td>
+          </tr>
+          <tr>
+            <td>Премиум</td>
+            <td>Lagoon 45 (Гёджек)</td>
+            <td class="price">€9 500</td>
+            <td class="price">~€2 280</td>
+            <td class="price">~€18 240</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- WEATHER -->
+  <section id="weather">
+    <h2 class="section-title">Погода · Сентябрь</h2>
+    <p class="section-desc">Вторая половина сентября — идеальное время. Тёплая вода, меньше туристов, спокойные ветра.</p>
+    <div class="weather-grid">
+      <div class="card weather-card">
+        <div class="weather-icon">🌡️</div>
+        <div class="weather-val">+28°C</div>
+        <div>Температура воздуха</div>
+      </div>
+      <div class="card weather-card">
+        <div class="weather-icon">🌊</div>
+        <div class="weather-val">+26°C</div>
+        <div>Температура воды</div>
+      </div>
+      <div class="card weather-card">
+        <div class="weather-icon">💨</div>
+        <div class="weather-val">10–15 уз</div>
+        <div>Средний ветер</div>
+      </div>
+      <div class="card weather-card">
+        <div class="weather-icon">☀️</div>
+        <div class="weather-val">9 ч</div>
+        <div>Солнечных часов</div>
+      </div>
+      <div class="card weather-card">
+        <div class="weather-icon">🌧️</div>
+        <div class="weather-val">10%</div>
+        <div>Вероятность дождя</div>
+      </div>
+      <div class="card weather-card">
+        <div class="weather-icon">👁️</div>
+        <div class="weather-val">20–30 м</div>
+        <div>Видимость под водой</div>
+      </div>
+    </div>
+    <div class="card wind-rose" style="margin-top:2rem">
+      <h3 style="margin-bottom:1rem">Роза ветров · Сентябрь</h3>
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="150" r="120" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+        <circle cx="150" cy="150" r="80" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+        <circle cx="150" cy="150" r="40" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+        <line x1="150" y1="30" x2="150" y2="270" stroke="#e2e8f0"/>
+        <line x1="30" y1="150" x2="270" y2="150" stroke="#e2e8f0"/>
+        <text x="150" y="22" text-anchor="middle" font-size="12" fill="#0a4d68">С</text>
+        <text x="150" y="290" text-anchor="middle" font-size="12" fill="#0a4d68">Ю</text>
+        <text x="18" y="154" text-anchor="middle" font-size="12" fill="#0a4d68">З</text>
+        <text x="282" y="154" text-anchor="middle" font-size="12" fill="#0a4d68">В</text>
+        <!-- NW wind dominant in September -->
+        <polygon points="150,50 165,120 150,110 135,120" fill="#088395" opacity="0.7"/>
+        <polygon points="150,50 170,130 150,115 130,130" fill="#088395" opacity="0.4"/>
+        <text x="150" y="170" text-anchor="middle" font-size="11" fill="#5a6578">Мельтеми</text>
+        <text x="150" y="185" text-anchor="middle" font-size="10" fill="#5a6578">NW 10–15 уз</text>
+      </svg>
+      <p style="margin-top:1rem;color:var(--text-muted);font-size:0.9rem">В сентябре Мельтеми ослабевает. Залив Хисарёню хорошо защищён. Утренние переходы предпочтительнее.</p>
+    </div>
+  </section>
+
+  <!-- WILDLIFE & SNORKELING -->
+  <section id="nature">
+    <h2 class="section-title">Природа и снорклинг</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>🐢 Caretta Caretta</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem">Морские черепахи у побережья Селимие и D-Maris. Не трогать, не кормить. Лучшее время — раннее утро.</p>
+      </div>
+      <div class="card">
+        <h3>🐬 Дельфины</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem">Стайки у мыса Карабурун и входа в залив. Встречаются при утренних переходах.</p>
+      </div>
+      <div class="card">
+        <h3>🤿 Снорклинг</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem">Serçe Limanı (затонувший корабль), Бозуккале, Бенчик. Глубина 3–8м, прозрачность 20–30м.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="checklist">
+    <h2 class="section-title">Чек-лист</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>🧳 Взять с собой</h3>
+        <ul class="checklist" style="margin-top:1rem">
+          <li onclick="this.classList.toggle('checked')">Загранпаспорт (срок > 6 мес)</li>
+          <li onclick="this.classList.toggle('checked')">Шкиперские права (ICC/RYA)</li>
+          <li onclick="this.classList.toggle('checked')">Мягкие дорожные сумки</li>
+          <li onclick="this.classList.toggle('checked')">Коралловые тапки</li>
+          <li onclick="this.classList.toggle('checked')">Купальники (2–3 шт)</li>
+          <li onclick="this.classList.toggle('checked')">Ветровка / флис</li>
+          <li onclick="this.classList.toggle('checked')">Солнцезащитный крем SPF 50</li>
+          <li onclick="this.classList.toggle('checked')">Гермомешки для телефона</li>
+          <li onclick="this.classList.toggle('checked')">eSIM (Turkcell / Vodafone TR)</li>
+          <li onclick="this.classList.toggle('checked')">Наличные EUR + TRY</li>
+          <li onclick="this.classList.toggle('checked')">Аптечка + от укачивания</li>
+          <li onclick="this.classList.toggle('checked')">Маска и трубка для снорклинга</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📋 Документы и страховка</h3>
+        <ul class="checklist" style="margin-top:1rem">
+          <li onclick="this.classList.toggle('checked')">Медицинская страховка (€30–50/чел)</li>
+          <li onclick="this.classList.toggle('checked')">Страховка депозита (€150–200)</li>
+          <li onclick="this.classList.toggle('checked')">Страховка отмены поездки</li>
+          <li onclick="this.classList.toggle('checked')">Подтверждение брони чартера</li>
+          <li onclick="this.classList.toggle('checked')">Подтверждение отелей</li>
+          <li onclick="this.classList.toggle('checked')">Авиабилеты (распечатка)</li>
+          <li onclick="this.classList.toggle('checked')">VHF радиолицензия (опционально)</li>
+          <li onclick="this.classList.toggle('checked')">Копии документов в облаке</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <h2 class="section-title">Полезные советы</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>💰 Деньги</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem">Чаевые: 10% в ресторанах. На борту — €50–100 шкиперу/хостесс (если берёте). Обмен: лучше снимать TRY в банкоматах, не в аэропорту.</p>
+      </div>
+      <div class="card">
+        <h3>📱 Связь</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem">eSIM Turkcell ~€15 за 10 ГБ. Wi-Fi в маринах платный (~€20/нед). Navionics или OpenCPN для навигации.</p>
+      </div>
+      <div class="card">
+        <h3>⚓ Марина</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem">Посадка пятница 17:00, сдача пятница 09:00. Инвентаризация при приёмке. Фото повреждений до отплытия.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Lagoon 42 · Мармарис · Сентябрь 2026</strong></p>
+    <p style="margin-top:0.5rem">Персональный путеводитель для экипажа из 8 человек</p>
+    <p style="margin-top:1rem;font-size:0.85rem">Цены ориентировочные · <a href="gpx/marmaris-hisaronu-2026.gpx" download>GPX-трек</a> · <a href="#" onclick="window.print();return false">Печать PDF</a></p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+      localStorage.setItem('theme', html.getAttribute('data-theme'));
+    }
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    function updateBudget() {
+      const people = +document.getElementById('calc-people').value;
+      const charter = +document.getElementById('calc-charter').value;
+      const flightRub = +document.getElementById('calc-flight').value;
+      const hotelNights = +document.getElementById('calc-hotel-nights').value;
+      const hotelPrice = +document.getElementById('calc-hotel-price').value;
+      const food = +document.getElementById('calc-food').value;
+
+      const EUR_RUB = 100;
+      const flights = (flightRub * people) / EUR_RUB;
+      const extras = 450;
+      const hotels = hotelNights * hotelPrice;
+      const transfers = 200;
+      const restaurants = 480;
+      const insurance = people * 50;
+      const fuel = 150;
+      const subtotal = flights + charter + extras + hotels + transfers + food + restaurants + insurance + fuel;
+      const contingency = Math.round(subtotal * 0.05);
+      const total = subtotal + contingency;
+      const perPerson = Math.round(total / people);
+
+      document.getElementById('budget-total').textContent = '€' + total.toLocaleString('ru');
+      document.getElementById('budget-per-person').textContent =
+        '≈ €' + perPerson.toLocaleString('ru') + ' на человека (' + people + ' чел) · ≈ ' +
+        (perPerson * EUR_RUB).toLocaleString('ru') + ' ₽';
+
+      document.getElementById('bd-flights').textContent = '€' + Math.round(flights).toLocaleString('ru');
+      document.getElementById('bd-charter').textContent = '€' + (charter + extras).toLocaleString('ru');
+      document.getElementById('bd-hotels').textContent = '€' + hotels.toLocaleString('ru');
+      document.getElementById('bd-food').textContent = '€' + (food + restaurants).toLocaleString('ru');
+      document.getElementById('bd-other').textContent = '€' + (transfers + insurance + fuel + contingency).toLocaleString('ru');
+
+      const tbody = document.getElementById('budget-table');
+      tbody.innerHTML = `
+        <tr><td>Перелёты (${people} чел × ${flightRub.toLocaleString('ru')} ₽)</td><td class="price">€${Math.round(flights).toLocaleString('ru')}</td></tr>
+        <tr><td>Чартер Lagoon 42 (неделя)</td><td class="price">€${charter.toLocaleString('ru')}</td></tr>
+        <tr><td>Transit log + уборка</td><td class="price">€${extras}</td></tr>
+        <tr><td>Отели (${hotelNights} ночей)</td><td class="price">€${hotels.toLocaleString('ru')}</td></tr>
+        <tr><td>Трансферы DLM ↔ Мармарис</td><td class="price">€${transfers}</td></tr>
+        <tr><td>Продукты и вода</td><td class="price">€${food.toLocaleString('ru')}</td></tr>
+        <tr><td>Рестораны (3 ужина)</td><td class="price">€${restaurants}</td></tr>
+        <tr><td>Страховка (${people} чел)</td><td class="price">€${insurance}</td></tr>
+        <tr><td>Бензин/портовые сборы</td><td class="price">€${fuel}</td></tr>
+        <tr><td>Непредвиденное (5%)</td><td class="price">€${contingency.toLocaleString('ru')}</td></tr>
+      `;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      const sections = [...document.querySelectorAll('section[id]')];
+      const scrollY = window.scrollY + 100;
+      const current = sections.findIndex(s => s.offsetTop > scrollY);
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        const next = sections[Math.min(current, sections.length - 1)];
+        if (next) next.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        const prev = sections[Math.max(current - 2, 0)];
+        if (prev) prev.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    updateBudget();
+  </script>
+</body>
+</html>

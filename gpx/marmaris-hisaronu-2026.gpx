@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Lagoon Cruise 2026"
+  xmlns="http://www.topografix.com/GPX/1/1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Мармарис — Хисарёню · Lagoon 42 · Сентябрь 2026</name>
+    <desc>7-дневный маршрут: Мармарис → Бозуккале → Дирсекбюкю → Орхание → Селимие → Бозбурун → Бенчик → Сёгют → Мармарис. Для Navionics, Garmin, OpenCPN.</desc>
+    <author>Lagoon Cruise Planner</author>
+    <time>2026-09-18T14:00:00Z</time>
+  </metadata>
+
+  <!-- Waypoints -->
+  <wpt lat="36.8483" lon="28.2747">
+    <name>Мармарис · Netsel Marina</name>
+    <desc>Старт/финиш. Посадка пт 18.09 в 17:00, сдача пт 25.09 в 09:00</desc>
+    <type>marina</type>
+  </wpt>
+  <wpt lat="36.7517" lon="28.3817">
+    <name>Чифтлик Koyu</name>
+    <desc>День 1. Якорная стоянка, 3 NM от марины</desc>
+    <type>anchorage</type>
+  </wpt>
+  <wpt lat="36.7583" lon="28.3667">
+    <name>Serçe Limanı</name>
+    <desc>Альтернатива день 1. Затонувший корабль, снорклинг</desc>
+    <type>anchorage</type>
+  </wpt>
+  <wpt lat="36.8778" lon="28.1833">
+    <name>Бозуккале</name>
+    <desc>День 2. Византийская крепость, 12 NM</desc>
+    <type>anchorage</type>
+  </wpt>
+  <wpt lat="36.9133" lon="28.1167">
+    <name>Дирсекбюкю</name>
+    <desc>День 3. Swim stop, величественная бухта</desc>
+    <type>anchorage</type>
+  </wpt>
+  <wpt lat="36.7583" lon="28.1000">
+    <name>Орхание · Кызыкум</name>
+    <desc>День 3. Песчаная коса, швартовка</desc>
+    <type>harbour</type>
+  </wpt>
+  <wpt lat="36.7078" lon="28.0883">
+    <name>Селимие ★</name>
+    <desc>День 4. Must-see. Рестораны, замок, черепахи</desc>
+    <type>harbour</type>
+  </wpt>
+  <wpt lat="36.6883" lon="28.0417">
+    <name>Бозбурун</name>
+    <desc>День 5. Яхтенная верфь, 8 NM</desc>
+    <type>harbour</type>
+  </wpt>
+  <wpt lat="36.8000" lon="28.0667">
+    <name>Бенчик · Bencik Koyu</name>
+    <desc>День 6. Самая тихая бухта залива</desc>
+    <type>anchorage</type>
+  </wpt>
+  <wpt lat="36.6667" lon="27.9500">
+    <name>Сёгют</name>
+    <desc>День 6. Закат, тихая ночёвка</desc>
+    <type>anchorage</type>
+  </wpt>
+  <wpt lat="36.7167" lon="28.0167">
+    <name>D-Maris Bay</name>
+    <desc>День 6. Swim stop, купание</desc>
+    <type>anchorage</type>
+  </wpt>
+
+  <!-- Full route track -->
+  <trk>
+    <name>Полный маршрут 7 дней</name>
+    <desc>Мармарис — Хисарёню — Мармарис, ~85 NM</desc>
+    <trkseg>
+      <trkpt lat="36.8483" lon="28.2747"><time>2026-09-18T14:00:00Z</time></trkpt>
+      <trkpt lat="36.7517" lon="28.3817"><time>2026-09-18T16:00:00Z</time></trkpt>
+      <trkpt lat="36.8778" lon="28.1833"><time>2026-09-19T14:00:00Z</time></trkpt>
+      <trkpt lat="36.9133" lon="28.1167"><time>2026-09-20T11:00:00Z</time></trkpt>
+      <trkpt lat="36.7583" lon="28.1000"><time>2026-09-20T16:00:00Z</time></trkpt>
+      <trkpt lat="36.7078" lon="28.0883"><time>2026-09-21T14:00:00Z</time></trkpt>
+      <trkpt lat="36.6883" lon="28.0417"><time>2026-09-22T14:00:00Z</time></trkpt>
+      <trkpt lat="36.8000" lon="28.0667"><time>2026-09-23T12:00:00Z</time></trkpt>
+      <trkpt lat="36.7167" lon="28.0167"><time>2026-09-23T15:00:00Z</time></trkpt>
+      <trkpt lat="36.6667" lon="27.9500"><time>2026-09-23T18:00:00Z</time></trkpt>
+      <trkpt lat="36.8483" lon="28.2747"><time>2026-09-24T14:00:00Z</time></trkpt>
+    </trkseg>
+  </trk>
+
+  <!-- Day 1 -->
+  <trk>
+    <name>День 1 · Мармарис → Чифтлик</name>
+    <trkseg>
+      <trkpt lat="36.8483" lon="28.2747"/>
+      <trkpt lat="36.8200" lon="28.3100"/>
+      <trkpt lat="36.7900" lon="28.3500"/>
+      <trkpt lat="36.7517" lon="28.3817"/>
+    </trkseg>
+  </trk>
+
+  <!-- Day 2 -->
+  <trk>
+    <name>День 2 · Чифтлик → Бозуккале</name>
+    <trkseg>
+      <trkpt lat="36.7517" lon="28.3817"/>
+      <trkpt lat="36.8000" lon="28.3000"/>
+      <trkpt lat="36.8500" lon="28.2200"/>
+      <trkpt lat="36.8778" lon="28.1833"/>
+    </trkseg>
+  </trk>
+
+  <!-- Day 3 -->
+  <trk>
+    <name>День 3 · Бозуккале → Орхание</name>
+    <trkseg>
+      <trkpt lat="36.8778" lon="28.1833"/>
+      <trkpt lat="36.9133" lon="28.1167"/>
+      <trkpt lat="36.8500" lon="28.1000"/>
+      <trkpt lat="36.7583" lon="28.1000"/>
+    </trkseg>
+  </trk>
+
+  <!-- Day 4 -->
+  <trk>
+    <name>День 4 · Орхание → Селимие</name>
+    <trkseg>
+      <trkpt lat="36.7583" lon="28.1000"/>
+      <trkpt lat="36.7300" lon="28.0900"/>
+      <trkpt lat="36.7078" lon="28.0883"/>
+    </trkseg>
+  </trk>
+
+  <!-- Day 5 -->
+  <trk>
+    <name>День 5 · Селимие → Бозбурун</name>
+    <trkseg>
+      <trkpt lat="36.7078" lon="28.0883"/>
+      <trkpt lat="36.6950" lon="28.0650"/>
+      <trkpt lat="36.6883" lon="28.0417"/>
+    </trkseg>
+  </trk>
+
+  <!-- Day 6 -->
+  <trk>
+    <name>День 6 · Бозбурун → Бенчик → Сёгют</name>
+    <trkseg>
+      <trkpt lat="36.6883" lon="28.0417"/>
+      <trkpt lat="36.7500" lon="28.0500"/>
+      <trkpt lat="36.8000" lon="28.0667"/>
+      <trkpt lat="36.7167" lon="28.0167"/>
+      <trkpt lat="36.6667" lon="27.9500"/>
+    </trkseg>
+  </trk>
+
+  <!-- Day 7 -->
+  <trk>
+    <name>День 7 · Сёгют → Мармарис</name>
+    <trkseg>
+      <trkpt lat="36.6667" lon="27.9500"/>
+      <trkpt lat="36.7200" lon="28.0500"/>
+      <trkpt lat="36.7800" lon="28.1500"/>
+      <trkpt lat="36.8200" lon="28.2200"/>
+      <trkpt lat="36.8483" lon="28.2747"/>
+    </trkseg>
+  </trk>
+</gpx>
